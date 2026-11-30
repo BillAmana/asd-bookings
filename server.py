@@ -18,7 +18,8 @@ DB_PATH = FOLDER / "bookings.db"
 # Μόνο αυτά τα αρχεία σερβίρονται στον browser.
 PUBLIC_FILES = {"index.html", "kratisi.html", "style.css", "app.js"}
 
-OPEN_HOUR, CLOSE_HOUR = 8, 22  # Κάθε κράτηση διαρκεί 1 ώρα.
+OPEN_HOUR, CLOSE_HOUR = 8, 22  # Ωράριο βιβλιοθήκης.
+MAX_HOURS = 3
 
 ROOMS = [
     {"id": 1, "name": "Αίθουσα Α1", "floor": "Ισόγειο", "capacity": 4,
@@ -32,7 +33,7 @@ ROOMS = [
     {"id": 5, "name": "Αίθουσα Γ1", "floor": "2ος όροφος", "capacity": 6,
      "equipment": ["Οθόνη", "Πρίζες", "Ήσυχη ζώνη"]},
     {"id": 6, "name": "Αίθουσα Γ2", "floor": "2ος όροφος", "capacity": 6,
-     "equipment": ["Πρίζες σε κάθε θέση', 'Πίνακας', 'Προτζέκτορας"]},
+     "equipment": ["Πρίζες σε κάθε θέση", "Πίνακας", "Προτζέκτορας"]},
 ]
 ROOM_IDS = {room["id"] for room in ROOMS}
 
@@ -60,9 +61,14 @@ def init_db():
                 time  TEXT    NOT NULL,
                 name  TEXT    NOT NULL,
                 email TEXT    NOT NULL,
+                duration INTEGER NOT NULL DEFAULT 1,
                 UNIQUE (room, date, time)
             )
         """)
+        # Βάση από την προηγούμενη έκδοση: προσθήκη της στήλης duration.
+        columns = [row["name"] for row in con.execute("PRAGMA table_info(bookings)")]
+        if "duration" not in columns:
+            con.execute("ALTER TABLE bookings ADD COLUMN duration INTEGER NOT NULL DEFAULT 1")
 
 
 # ---------- Έλεγχοι ----------
@@ -116,10 +122,12 @@ def get_rooms():
     if time is None:
         return error("Μη έγκυρη ώρα. Χρησιμοποίησε τη μορφή HH:MM, από 08:00 έως 21:59.")
 
-    slot = f"{time[0]:02d}:00"  # π.χ. το 10:30 ανήκει στην κράτηση των 10:00
     with closing(connect()) as con:
         rows = con.execute(
-            "SELECT room FROM bookings WHERE date = ? AND time = ?", (day, slot)
+            "SELECT room FROM bookings WHERE date = ? "
+            "AND CAST(substr(time, 1, 2) AS INTEGER) <= ? "
+            "AND CAST(substr(time, 1, 2) AS INTEGER) + duration > ?",
+            (day, time[0], time[0]),
         ).fetchall()
     taken = {row["room"] for row in rows}
 
@@ -130,7 +138,7 @@ def get_rooms():
 def get_bookings():
     with closing(connect()) as con:
         rows = con.execute(
-            "SELECT room, date, time, name FROM bookings ORDER BY date, time, room"
+            "SELECT room, date, time, duration, name FROM bookings ORDER BY date, time, room"
         ).fetchall()
     return jsonify([dict(row) for row in rows])
 
@@ -159,6 +167,12 @@ def create_booking():
     if time is None or time[1] != 0:
         return error("Μη έγκυρη ώρα. Διάλεξε ακέραιη ώρα από 08:00 έως 21:00.")
 
+    duration = data.get("duration", 1)
+    if type(duration) is not int or not 1 <= duration <= MAX_HOURS:
+        return error("Η διάρκεια πρέπει να είναι από 1 έως 3 ώρες.")
+    if time[0] + duration > CLOSE_HOUR:
+        return error("Η βιβλιοθήκη κλείνει στις 22:00.")
+
     now = datetime.now()
     if parsed_day < now.date():
         return error("Η ημερομηνία έχει περάσει.")
@@ -175,16 +189,26 @@ def create_booking():
         return error("Το email δεν είναι έγκυρο.")
 
     code = "ΒΙΒ-" + secrets.token_hex(4).upper()
+    taken_message = "Η αίθουσα είναι ήδη κρατημένη αυτή την ώρα."
     try:
         with closing(connect()) as con, con:
+            # Κλειδώνει τη βάση, ώστε έλεγχος και αποθήκευση να γίνουν χωρίς παρεμβολή.
+            con.execute("BEGIN IMMEDIATE")
+            overlap = con.execute(
+                "SELECT 1 FROM bookings WHERE room = ? AND date = ? "
+                "AND CAST(substr(time, 1, 2) AS INTEGER) < ? "
+                "AND CAST(substr(time, 1, 2) AS INTEGER) + duration > ?",
+                (room, day, time[0] + duration, time[0]),
+            ).fetchone()
+            if overlap:
+                return error(taken_message, 409)
             con.execute(
-                "INSERT INTO bookings (code, room, date, time, name, email) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (code, room, day, time_text, name.strip(), email.strip()),
+                "INSERT INTO bookings (code, room, date, time, duration, name, email) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (code, room, day, time_text, duration, name.strip(), email.strip()),
             )
     except sqlite3.IntegrityError:
-        # Ο περιορισμός UNIQUE αποτρέπει διπλή κράτηση, ακόμη και σε ταυτόχρονα αιτήματα.
-        return error("Η αίθουσα είναι ήδη κρατημένη αυτή την ώρα.", 409)
+        return error(taken_message, 409)
 
     return jsonify({"code": code}), 201
 
