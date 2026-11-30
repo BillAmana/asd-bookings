@@ -14,13 +14,7 @@
   ];
 
   // Υπάρχουσες κρατήσεις (ψεύτικες). Ισχύουν σε μέρες όπου (ημέρα του μήνα + αίθουσα) είναι άρτιο.
-  var BASE = [
-    { room: 1, start: 10, end: 13 }, { room: 2, start: 8, end: 11 },
-    { room: 2, start: 14, end: 16 }, { room: 3, start: 12, end: 15 },
-    { room: 3, start: 18, end: 21 }, { room: 4, start: 9, end: 12 },
-    { room: 4, start: 16, end: 20 }, { room: 5, start: 11, end: 14 },
-    { room: 5, start: 15, end: 18 }, { room: 1, start: 17, end: 20 }
-  ];
+  var BASE = [];
 
   /* ---------- Βοηθητικά ---------- */
   function $(id) { return document.getElementById(id); }
