@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Κράτηση αίθουσας – Βιβλιοθήκη</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kratisi">
+  <a class="skip" href="#main">Παράκαμψη στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <p class="brand">Βιβλιοθήκη – Αίθουσες μελέτης</p>
+    <nav aria-label="Κύριο μενού">
+      <ul>
+        <li><a href="index.html">Αναζήτηση</a></li>
+        <li><a href="kratisi.html" aria-current="page">Κράτηση</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="problem" hidden>
+      <h1 id="problem-title" tabindex="-1"></h1>
+      <p id="problem-text"></p>
+      <p><a class="btn" href="index.html">Νέα αναζήτηση</a></p>
+    </section>
+
+    <section id="booking" hidden>
+      <h1 id="booking-title" tabindex="-1">Κράτηση αίθουσας</h1>
+      <img class="room-picture" width="320" height="200" alt="Σχέδιο αίθουσας μελέτης με τραπέζι, δύο καρέκλες, φορητό υπολογιστή, λάμπα και πρίζα στον τοίχο" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23fff'/><rect y='160' width='320' height='40' fill='%23e3e8e4'/><rect x='30' y='30' width='70' height='70' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M65 30v70M30 65h70' stroke='%231b2a41' stroke-width='3'/><rect x='80' y='108' width='160' height='12' fill='%231b2a41'/><path d='M95 120v40M225 120v40' stroke='%231b2a41' stroke-width='6'/><path d='M58 92v68M58 135h30M88 135v25' fill='none' stroke='%230f5c4d' stroke-width='6' stroke-linecap='round'/><path d='M262 92v68M262 135h-30M232 135v25' fill='none' stroke='%230f5c4d' stroke-width='6' stroke-linecap='round'/><rect x='108' y='86' width='40' height='22' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M202 108V72l-22-16' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M168 48l24-8 10 20z' fill='%230f5c4d'/><rect x='282' y='98' width='24' height='24' rx='4' fill='%230f5c4d'/><circle cx='290' cy='110' r='3' fill='%23fff'/><circle cx='298' cy='110' r='3' fill='%23fff'/><path d='M282 110C265 110 255 118 240 114' fill='none' stroke='%231b2a41' stroke-width='3'/></svg>">
+
+      <h2>Η επιλογή σου</h2>
+      <div id="summary"></div>
+
+      <h2>Τα στοιχεία σου</h2>
+      <form id="booking-form" novalidate>
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <div class="field">
+          <label for="onoma">Ονοματεπώνυμο</label>
+          <span class="hint" id="onoma-hint">Π.χ. Μαρία Παπαδοπούλου.</span>
+          <input type="text" id="onoma" name="onoma" autocomplete="name" aria-describedby="onoma-hint" required>
+        </div>
+
+        <div class="field">
+          <label for="am">Αριθμός φοιτητικής ταυτότητας</label>
+          <span class="hint" id="am-hint">7 ή 8 ψηφία, π.χ. 2021123.</span>
+          <input type="text" id="am" name="am" inputmode="numeric" autocomplete="off" aria-describedby="am-hint" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email πανεπιστημίου</label>
+          <span class="hint" id="email-hint">Π.χ. mpapadopoulou@uni.gr.</span>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Επιβεβαίωση κράτησης</button>
+          <a id="back-link" href="index.html">Πίσω στα αποτελέσματα</a>
+        </div>
+      </form>
+    </section>
+
+    <section id="confirmation" hidden>
+      <div class="success">
+        <img class="badge" width="200" height="200" alt="Πράσινος κύκλος με λευκό σημάδι επιβεβαίωσης" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='88' fill='none' stroke='%230f5c4d' stroke-width='4'/><circle cx='100' cy='100' r='70' fill='%230f5c4d'/><path d='M68 102l26 26 44-52' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+        <h1 id="confirmation-title" tabindex="-1"><span aria-hidden="true">✔ </span>Η κράτησή σου επιβεβαιώθηκε</h1>
+        <p>Κωδικός κράτησης: <span class="code" id="kodikos"></span></p>
+        <p>Κράτησε τον κωδικό και δείξε τον στο προσωπικό της βιβλιοθήκης αν σου τον ζητήσουν.</p>
+      </div>
+      <h2>Στοιχεία κράτησης</h2>
+      <div id="confirmation-details"></div>
+      <div class="actions">
+        <a class="btn" href="index.html">Νέα αναζήτηση</a>
+        <button type="button" class="btn secondary" id="print-btn">Εκτύπωση</button>
+      </div>
+    </section>
+
+    <noscript><p class="error">Σφάλμα: Η σελίδα χρειάζεται JavaScript για να δουλέψει. Ενεργοποίησέ την στον browser.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Ωράριο βιβλιοθήκης: καθημερινά 08:00–22:00.</p>
+    <p>Επικοινωνία: library@uni-demo.gr, τηλέφωνο 210 000 0000.</p>
+    <p>Δοκιμαστική σελίδα για μάθημα αξιολόγησης διεπαφών. Όλα τα στοιχεία είναι ψεύτικα.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

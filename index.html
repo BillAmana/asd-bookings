@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Αναζήτηση αίθουσας μελέτης – Βιβλιοθήκη</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="anazitisi">
+  <a class="skip" href="#main">Παράκαμψη στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <p class="brand">Βιβλιοθήκη – Αίθουσες μελέτης</p>
+    <nav aria-label="Κύριο μενού">
+      <ul>
+        <li><a href="index.html" aria-current="page">Αναζήτηση</a></li>
+        <li><a href="kratisi.html">Κράτηση</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Βρες αίθουσα μελέτης</h1>
+    <p>Διάλεξε μέρα και ώρα και δες ποιες αίθουσες είναι ελεύθερες. Κάθε κράτηση διαρκεί από 1 έως 3 ώρες.</p>
+
+    <div class="pictures">
+      <img width="320" height="200" alt="Σχέδιο αίθουσας μελέτης με τραπέζι, δύο καρέκλες, φορητό υπολογιστή, λάμπα και πρίζα στον τοίχο" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23fff'/><rect y='160' width='320' height='40' fill='%23e3e8e4'/><rect x='30' y='30' width='70' height='70' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M65 30v70M30 65h70' stroke='%231b2a41' stroke-width='3'/><rect x='80' y='108' width='160' height='12' fill='%231b2a41'/><path d='M95 120v40M225 120v40' stroke='%231b2a41' stroke-width='6'/><path d='M58 92v68M58 135h30M88 135v25' fill='none' stroke='%230f5c4d' stroke-width='6' stroke-linecap='round'/><path d='M262 92v68M262 135h-30M232 135v25' fill='none' stroke='%230f5c4d' stroke-width='6' stroke-linecap='round'/><rect x='108' y='86' width='40' height='22' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M202 108V72l-22-16' fill='none' stroke='%231b2a41' stroke-width='4'/><path d='M168 48l24-8 10 20z' fill='%230f5c4d'/><rect x='282' y='98' width='24' height='24' rx='4' fill='%230f5c4d'/><circle cx='290' cy='110' r='3' fill='%23fff'/><circle cx='298' cy='110' r='3' fill='%23fff'/><path d='M282 110C265 110 255 118 240 114' fill='none' stroke='%231b2a41' stroke-width='3'/></svg>">
+      <img width="320" height="200" alt="Σχέδιο ημερολογίου και ρολογιού, που δείχνουν ότι διαλέγεις μέρα και ώρα" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23fff'/><rect x='30' y='40' width='130' height='120' rx='8' fill='%23fff' stroke='%231b2a41' stroke-width='4'/><rect x='30' y='40' width='130' height='28' rx='8' fill='%230f5c4d'/><path d='M62 28v24M128 28v24' stroke='%231b2a41' stroke-width='6' stroke-linecap='round'/><g fill='none' stroke='%231b2a41' stroke-width='3'><rect x='46' y='82' width='20' height='16'/><rect x='76' y='82' width='20' height='16'/><rect x='106' y='82' width='20' height='16'/><rect x='46' y='108' width='20' height='16'/><rect x='106' y='108' width='20' height='16'/><rect x='46' y='134' width='20' height='16'/><rect x='76' y='134' width='20' height='16'/></g><rect x='76' y='108' width='20' height='16' fill='%230f5c4d'/><circle cx='240' cy='110' r='52' fill='%23fff' stroke='%231b2a41' stroke-width='4'/><path d='M240 66v8M240 146v8M196 110h8M276 110h8' stroke='%231b2a41' stroke-width='4'/><path d='M240 110V80M240 110l22 14' fill='none' stroke='%230f5c4d' stroke-width='6' stroke-linecap='round'/><circle cx='240' cy='110' r='5' fill='%231b2a41'/></svg>">
+    </div>
+
+    <form id="search-form" novalidate>
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="mera">Ημερομηνία</label>
+          <span class="hint" id="mera-hint">Από σήμερα και μετά.</span>
+          <input type="date" id="mera" name="mera" aria-describedby="mera-hint" required>
+        </div>
+
+        <div class="field">
+          <label for="ora">Ώρα έναρξης</label>
+          <span class="hint" id="ora-hint">Η βιβλιοθήκη λειτουργεί 08:00–22:00.</span>
+          <select id="ora" name="ora" aria-describedby="ora-hint" required></select>
+        </div>
+
+        <div class="field">
+          <label for="diarkeia">Διάρκεια</label>
+          <span class="hint" id="diarkeia-hint">Έως 3 ώρες.</span>
+          <select id="diarkeia" name="diarkeia" aria-describedby="diarkeia-hint" required></select>
+        </div>
+
+        <div class="field">
+          <label for="atoma">Αριθμός ατόμων (προαιρετικό)</label>
+          <span class="hint" id="atoma-hint">Από 1 έως 6 άτομα.</span>
+          <input type="number" id="atoma" name="atoma" min="1" max="6" inputmode="numeric" aria-describedby="atoma-hint">
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Αναζήτηση</button>
+    </form>
+
+    <div id="apotelesmata"></div>
+    <noscript><p class="error">Σφάλμα: Η σελίδα χρειάζεται JavaScript για να δουλέψει. Ενεργοποίησέ την στον browser.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Ωράριο βιβλιοθήκης: καθημερινά 08:00–22:00.</p>
+    <p>Επικοινωνία: library@uni-demo.gr, τηλέφωνο 210 000 0000.</p>
+    <p>Δοκιμαστική σελίδα για μάθημα αξιολόγησης διεπαφών. Όλα τα στοιχεία είναι ψεύτικα.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
